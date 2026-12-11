@@ -41,13 +41,22 @@ public class DeveloperServiceImpl implements DeveloperService {
             CreateDeveloperRequestDTO createDeveloperRequestDTO
     ) {
 
-        if(developerRepository.existsByEmailOrPhoneNumber(newDeveloper.getEmail(),
-                newDeveloper.getPhoneNumber())) {
+        if (developerRepository.existsByEmailOrPhoneNumber(
+                createDeveloperRequestDTO.getEmail(),
+                createDeveloperRequestDTO.getPhoneNumber())) {
             return null;
         }
 
+        Developer newDeveloper = new Developer();
+        newDeveloper.setName(createDeveloperRequestDTO.getName());
+        newDeveloper.setEmail(createDeveloperRequestDTO.getEmail());
+        newDeveloper.setPhoneNumber(createDeveloperRequestDTO.getPhoneNumber());
+        newDeveloper.setBio(createDeveloperRequestDTO.getBio());
+        newDeveloper.setGitHubURL(createDeveloperRequestDTO.getGithubUrl());
+        newDeveloper.setLinkedInURL(createDeveloperRequestDTO.getLinkedInUrl());
 
-        return developerRepository.save(newDeveloper);
+        Developer savedDeveloper = developerRepository.save(newDeveloper);
+        return DeveloperResponse.from(savedDeveloper);
     }
 
 }

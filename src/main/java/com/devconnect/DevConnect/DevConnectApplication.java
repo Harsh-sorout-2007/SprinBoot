@@ -3,11 +3,18 @@ package com.devconnect.DevConnect;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.TimeZone;
+
 @SpringBootApplication
 public class DevConnectApplication {
 
-	public static void main(String[] args) {
+	static {
+		if ("Asia/Calcutta".equals(TimeZone.getDefault().getID())) {
+			TimeZone.setDefault(TimeZone.getTimeZone("Asia/Kolkata"));
+		}
+	}
 
+	public static void main(String[] args) {
 		SpringApplication.run(DevConnectApplication.class, args);
 	}
 
