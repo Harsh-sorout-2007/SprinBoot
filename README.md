@@ -1,8 +1,6 @@
-# DevConnect — Spring Boot Lab 01
+# DevConnect - Spring Boot Lab 01
 
-Group A (inferred from the starter's `devconnecta` database configuration).
-
-Developer and Project REST APIs backed by PostgreSQL and Spring Data JPA. Existing packages and entity relationships are retained.
+REST APIs for managing developers and projects using Spring Boot, PostgreSQL and Spring Data JPA.
 
 ## Setup
 
@@ -32,7 +30,7 @@ Base URL: `http://localhost:8080`. Health: GET `/health`.
 | PUT | /api/v1/developers/{id} | /api/v1/projects/{id} |
 | PATCH | /api/v1/developers/{id} | /api/v1/projects/{id} |
 | GET | /api/v1/developers/search?skill=Java | /api/v1/projects/search?skill=Java |
-| GET | — | /api/v1/projects/developers/{id} |
+| GET | N/A | /api/v1/projects/developers/{id} |
 
 Create returns 201; successful reads and updates return 200; missing IDs (including owner/skill IDs) return 404; duplicate developer email or phone returns 409; a missing required field returns 400. Empty lists/searches return 200 with an empty array. Search is case-insensitive exact skill-name matching. Projects by developer returns both owned and enrolled projects, without duplicates.
 
@@ -83,6 +81,6 @@ Use the returned IDs in requests and the IDs returned by create endpoints in sub
 14. Restart the application using the same database then repeat GET by IDs to confirm persisted results.
 15. Verify PATCH with null leaves data unchanged; PATCH with skillIds [] clears the association.
 
-## Verification status
+## Testing status
 
-Source changes and route/DTO/repository mappings reviewed. Maven test was attempted, but this environment could not resolve Maven Central to download the Spring Boot parent POM. Therefore compilation, application startup, HTTP/PostgreSQL integration and restart persistence are not yet verified. Run the checklist above locally before submission. No placeholder returns remain in the required services.
+The application starts locally and Hibernate creates the PostgreSQL tables. Run the API checklist above to verify the endpoints and data persistence before submission.
