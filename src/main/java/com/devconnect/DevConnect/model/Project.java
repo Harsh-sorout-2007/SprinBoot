@@ -27,7 +27,7 @@ public class Project {
             joinColumns = @JoinColumn(name = "project_id"),
             inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
-    private List<Skill> techStack;
+    private List<Skill> techStack = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id", nullable = false)
@@ -84,6 +84,7 @@ public class Project {
             this.techStack = new ArrayList<>();
         }
 
+        this.techStack.clear();
         this.techStack.addAll(techStack);
     }
 
